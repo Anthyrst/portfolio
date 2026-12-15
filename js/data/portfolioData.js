@@ -224,7 +224,7 @@ export const SECTIONS = [
     officialRole: 'Technical Designer',
     equivalentRole: 'UX Designer/Software developer',
     tags: ['UX', 'Systems', 'Interaction', 'Tooling', 'Unreal Engine 4'],
-    summary: 'Collaborated with Caged Element to engineer high-velocity user feedback systems, interactive destructible geometry, and reusable Blueprint prefabs for the wider design team.',
+    summary: 'University collaboration with Caged Element in my third year. my role was to engineer user feedback and telegraph systems, interactive destructible events, and reusable Blueprint prefabs for the wider design team.',
     contributions: [
       'Built reusable UE4 Blueprint prefabs to accelerate team implementation',
       'Scripted real-time player feedback systems & custom HLSL/material shaders',
