@@ -125,8 +125,8 @@ export const SECTIONS = [
   {
     kind: 'nda-group',
     id: 'nda-rd-work',
-    pillTitle: 'NDA & R&D',
-    title: 'Selected NDA & R&D Work',
+    pillTitle: 'Smaller R&D',
+    title: 'NDA projects withoit artefacts',
     intro: 'Recent UX research, A/B testing, rapid prototyping, and systems architecture work conducted under non-disclosure agreements. Due to NDA, presented as summaries and recommendations.',
     cards: [
       {
@@ -134,7 +134,7 @@ export const SECTIONS = [
         titleBold: 'Linx Interactive',
         titleRest: 'Pizza Panic! & Unannounced Prototypes',
         studio: 'Linx Interactive',
-        years: '2024 – 2025',
+        years: '2025 – 2026',
         logo: null,
         officialRole: 'Sr. Game Designer',
         equivalentRole: 'UX Designer/Software developer',
