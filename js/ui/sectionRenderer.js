@@ -38,19 +38,30 @@ function renderInfoSlideHtml(infoObj, fallbackProj, isInitial = false) {
   `;
 }
 
+function renderRecCardHtml(r) {
+  return `
+    <div class="recommendation-block">
+      <blockquote>&ldquo;${r.quote}&rdquo;</blockquote>
+      <div class="rec-author-row">
+        ${r.avatar ? `<img class="rec-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" />` : ''}
+        <cite>${r.author}<span>${r.role}</span></cite>
+      </div>
+    </div>
+  `;
+}
+
 function renderRecommendationsHtml(recs) {
   if (!recs || !recs.length) return '';
+  if (recs.length <= 2) {
+    return `<div class="recs-grid">${recs.map(renderRecCardHtml).join('')}</div>`;
+  }
+  const groupHtml = `<div class="recs-marquee-group">${recs.map(renderRecCardHtml).join('')}</div>`;
   return `
-    <div class="recs-grid">
-      ${recs.map(r => `
-        <div class="recommendation-block">
-          <blockquote>&ldquo;${r.quote}&rdquo;</blockquote>
-          <div class="rec-author-row">
-            ${r.avatar ? `<img class="rec-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" />` : ''}
-            <cite>${r.author}<span>${r.role}</span></cite>
-          </div>
-        </div>
-      `).join('')}
+    <div class="recs-grid is-infinite" data-recs-infinite="true">
+      <div class="recs-marquee-track">
+        ${groupHtml}
+        ${groupHtml}
+      </div>
     </div>
   `;
 }

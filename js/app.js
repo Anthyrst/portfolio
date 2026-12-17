@@ -3,6 +3,7 @@ import { VideoManager } from './media/videoManager.js';
 import { InteractionCarousel } from './ui/carousel.js';
 import { renderSectionElement } from './ui/sectionRenderer.js';
 import { PortfolioNavigation } from './ui/navigation.js';
+import { initRecommendationsMarquee } from './ui/recsMarquee.js';
 
 const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 if (!isHttp) {
@@ -37,3 +38,5 @@ new PortfolioNavigation({
   sections: SECTIONS,
   onSectionChange: () => videoManager.stopAll()
 });
+
+initRecommendationsMarquee(timelineRoot);

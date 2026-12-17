@@ -64,7 +64,7 @@
 .nda-card-head h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; }
 .nda-card-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
-.recs-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.recs-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 340px)); gap: 12px; }
 .recommendation-block { padding: 14px 16px; border-left: 2px solid rgba(24, 24, 27, 0.25); background: rgba(255, 255, 255, 0.65); border-radius: 0 2px 2px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
 .recommendation-block blockquote { font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); font-style: italic; }
 .rec-author-row { display: flex; align-items: center; gap: 10px; }
@@ -102,3 +102,66 @@
 .info-equiv { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); }
 .info-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .nda-card .info-role-stack { margin-top: 8px; }
+.recs-grid.is-infinite {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.recs-grid.is-infinite.is-dragging {
+  cursor: grabbing;
+}
+.recs-grid.is-infinite::-webkit-scrollbar { display: none; }
+
+.recs-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Single horizontal line for overflowing recommendations */
+.recs-marquee-group {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.recs-grid.is-infinite .recommendation-block {
+  flex: 0 0 290px;
+  width: 290px;
+}
+
+@media (max-width: 768px) {
+  .recs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .recs-grid.is-infinite .recommendation-block {
+    flex: 0 0 260px;
+    width: 260px;
+  }
+}
+.info-viewport.is-draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.info-viewport.is-draggable.is-dragging {
+  cursor: grabbing;
+}
+.image-frame.is-draggable {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.image-frame.is-draggable img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.image-frame.is-draggable.is-dragging {
+  cursor: grabbing;
+}
