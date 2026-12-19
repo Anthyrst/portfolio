@@ -1,6 +1,7 @@
 /**
  * - Slowly auto-scrolls leftward in an infinite loop when content overflows.
  * - Supports click-and-drag on desktop and native tap-and-slide on touch devices.
+ */
 export function initRecommendationsMarquee(rootEl = document) {
   const containers = rootEl.querySelectorAll('[data-recs-infinite="true"]');
 
